@@ -26,3 +26,25 @@ SELECT  products.product_id,
 		ON products.product_id = stock_movements.product_id
 
 	GROUP BY products.product_id;
+
+
+-- =========================================
+-- 2. PRODUCTS REQUIRING RESTOCKING
+-- =========================================
+
+-- Displays only products whose current stock
+-- is at or below their reorder level.
+
+
+	SELECT 
+		products.product_id,
+		products.product_name,
+		COALESCE(SUM(stock_movements.quantity),0) AS current_stock,
+		products.reorder_level
+
+		FROM products
+		LEFT JOIN stock_movements
+			ON products.product_id = stock_movements.product_id
+
+		GROUP BY products.product_id
+		HAVING COALESCE(SUM(stock_movements.quantity),0)<= products.reorder_level
