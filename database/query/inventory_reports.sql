@@ -48,3 +48,30 @@ SELECT  products.product_id,
 
 		GROUP BY products.product_id
 		HAVING COALESCE(SUM(stock_movements.quantity),0)<= products.reorder_level
+
+
+
+-- =========================================
+-- 3. INVENTORY MOVEMENT HISTORY
+-- =========================================
+
+-- Displays individual stock movements,
+-- including product details and movement dates.
+
+SELECT 
+	 stock_movements.movement_id,
+	 stock_movements.product_id,
+	 products.product_name,
+	 stock_movements.movement_type,
+	 stock_movements.quantity,
+	 stock_movements.movement_date,
+	 stock_movements.notes
+
+	 FROM stock_movements
+	 JOIN products
+	 	ON stock_movements.product_id = products.product_id
+		   
+
+	 ORDER BY stock_movements.movement_date DESC;	
+	 		  
+
