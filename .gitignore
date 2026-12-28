@@ -15,3 +15,8 @@ venv/
 # Operating system
 Thumbs.db
 .DS_Store
+
+# Database backups
+*.dump
+*.backup
+*.env
